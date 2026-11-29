@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[rule]
+id = "windows_ai_chatgpt_desktop_cache"
+name = "ChatGPT Desktop App Cache"
+category = "ai"
+risk = "safe"
+default_selected = true
+verified_rebuildable = true
+verified_at = "2026-10-06"
+author = "FreeMyDisk Team"
+description = "Electron GPU and Chromium web engine caches from OpenAI ChatGPT desktop app"
+platform = "windows"
+locking_processes = ["chatgpt.exe"]
+
+[applicability]
+conditions = [
+    { type = "path_exists", path = "${app_data}/ChatGPT" }
+]
+
+[targets]
+paths = [
+    { path = "${app_data}/ChatGPT/Cache/*", matcher = "glob" },
+    { path = "${app_data}/ChatGPT/Code Cache/*", matcher = "glob" },
+    { path = "${app_data}/ChatGPT/GPUCache/*", matcher = "glob" }
+]
+
+[disposal]
+default_action = "permanent"
+protect_subpaths = ["*/Cookies*", "*/Login Data*"]

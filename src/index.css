@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  /* Numbers use the UI font with fixed-width digits; a code font is kept only for paths and hashes. */
+  --font-mono: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-code: "Cascadia Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+@utility font-ibm-mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility font-code {
+  font-family: var(--font-code);
+}
+
+@layer base {
+  /* Design tokens. Layers follow Windows 11: the shell (title bar and sidebar)
+     sits on the base layer, pages sit on a raised layer, cards on top. */
+  :root,
+  [data-theme="dark"] {
+    --bg-shell: #1c1c1c;
+    --bg-sidebar: #1c1c1c;
+    --bg-page: #262626;
+    --bg-card: #2d2d2d;
+    --bg-card-hover: #333333;
+    --bg-input: #1f1f1f;
+    --fill-subtle: rgba(255, 255, 255, 0.06);
+    --fill-subtle-hover: rgba(255, 255, 255, 0.09);
+    --border-card: rgba(255, 255, 255, 0.07);
+    --border-divider: rgba(255, 255, 255, 0.07);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-highlight: rgba(96, 205, 255, 0.45);
+    --accent: #0078d4;
+    --accent-hover: #1a86d9;
+    --accent-text: #60cdff;
+    --success: #6ccb5f;
+    --warning: #fce100;
+    --danger: #ff99a4;
+    --danger-fill: #c42b1c;
+    --brand-blue: #0078d4;
+    --brand-cyan: #60cdff;
+    --brand-emerald: #6ccb5f;
+    --brand-amber: #f7b500;
+    --brand-rose: #ff99a4;
+    --text-primary: #ffffff;
+    --text-secondary: #d1d1d1;
+    --text-muted: #9e9e9e;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+
+  [data-theme="night"] {
+    --bg-shell: #000000;
+    --bg-sidebar: #000000;
+    --bg-page: #0b0b0b;
+    --bg-card: #151515;
+    --bg-card-hover: #1c1c1c;
+    --bg-input: #0b0b0b;
+    --fill-subtle: rgba(255, 255, 255, 0.06);
+    --fill-subtle-hover: rgba(255, 255, 255, 0.1);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-divider: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-highlight: rgba(96, 205, 255, 0.5);
+    --accent: #0078d4;
+    --accent-hover: #1a86d9;
+    --accent-text: #60cdff;
+    --success: #6ccb5f;
+    --warning: #fce100;
+    --danger: #ff99a4;
+    --danger-fill: #c42b1c;
+    --brand-blue: #0078d4;
+    --brand-cyan: #60cdff;
+    --brand-emerald: #6ccb5f;
+    --brand-amber: #f7b500;
+    --brand-rose: #ff99a4;
+    --text-primary: #ffffff;
+    --text-secondary: #d4d4d4;
+    --text-muted: #a0a0a0;
+    --shadow-card: none;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --bg-shell: #eeeeee;
+    --bg-sidebar: #eeeeee;
+    --bg-page: #f7f7f7;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fbfbfb;
+    --bg-input: #ffffff;
+    --fill-subtle: rgba(0, 0, 0, 0.04);
+    --fill-subtle-hover: rgba(0, 0, 0, 0.07);
+    --border-card: rgba(0, 0, 0, 0.07);
+    --border-divider: rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.05);
+    --border-highlight: rgba(0, 95, 184, 0.45);
+    --accent: #005fb8;
+    --accent-hover: #196ebf;
+    --accent-text: #005fb8;
+    --success: #0f7b0f;
+    --warning: #9d5d00;
+    --danger: #c42b1c;
+    --danger-fill: #c42b1c;
+    --brand-blue: #005fb8;
+    --brand-cyan: #005fb8;
+    --brand-emerald: #0f7b0f;
+    --brand-amber: #9d5d00;
+    --brand-rose: #c42b1c;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5c5c5c;
+    --text-muted: #8a8a8a;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    overflow: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Windows 11 Minimalist Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+  [data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.16);
+  }
+  [data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* =========================================================
+   Microsoft Fluent 2 & IBM Precision Design Tokens
+   ========================================================= */
+
+
+/* Windows 11 Mica Layer */
+.fluent-mica {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-card);
+}
+
+/* Windows 11 Fluent 2 Card */
+.fluent-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem; /* 12px WinUI 3 card standard */
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--border-subtle);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fluent-card-interactive:hover {
+  border-color: var(--border-highlight);
+  background: var(--bg-card-hover);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--border-highlight);
+}
+
+/* Windows 11 Acrylic Flyouts / Command Bars */
+.fluent-acrylic {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .fluent-acrylic {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.12);
+}
+
+/* Windows 11 WinUI 3 Navigation View Pill Indicator */
+.fluent-nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: var(--brand-blue);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* WinUI 3 Fluent Button Styles */
+.fluent-btn-primary {
+  background-color: #0078d4;
+  color: #ffffff;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 4px rgba(0, 120, 212, 0.25);
+}
+
+.fluent-btn-primary:hover {
+  background-color: #106ebe;
+  box-shadow: 0 4px 12px rgba(0, 120, 212, 0.4);
+}
+
+.fluent-btn-primary:active {
+  background-color: #005a9e;
+  transform: scale(0.98);
+}
+
+.fluent-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.fluent-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-highlight);
+}
+
+[data-theme="light"] .fluent-btn-secondary {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] .fluent-btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* Enterprise Precision Utility Styling (Retained for backwards compatibility) */
+.enterprise-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enterprise-card-hover:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 8px 30px -4px rgba(6, 182, 212, 0.15);
+}
+
+.enterprise-glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.enterprise-glass-hover:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 8px 24px -2px rgba(6, 182, 212, 0.15);
+}
+
+/* Backward compatibility for saas-card in dark palette */
+.saas-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+}
+
+.saas-card-hover:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 8px 25px -4px rgba(59, 130, 246, 0.15);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.2);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pulse radar ring animation for scanning */
+@keyframes pulse-radar {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-radar {
+  animation: pulse-radar 2.5s infinite ease-in-out;
+}
+
+/* Light theme overrides for rich contrast */
+
+[data-theme="light"] .enterprise-card,
+[data-theme="light"] .enterprise-glass,
+[data-theme="light"] .saas-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .text-slate-400 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] .bg-slate-950,
+[data-theme="light"] .bg-slate-950\/95,
+[data-theme="light"] .bg-slate-950\/90,
+[data-theme="light"] .bg-slate-950\/80,
+[data-theme="light"] .bg-slate-950\/70,
+[data-theme="light"] .bg-slate-950\/60,
+[data-theme="light"] .bg-slate-950\/50,
+[data-theme="light"] .bg-slate-950\/40,
+[data-theme="light"] .bg-slate-950\/30,
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/95,
+[data-theme="light"] .bg-slate-900\/90,
+[data-theme="light"] .bg-slate-900\/80,
+[data-theme="light"] .bg-slate-900\/70,
+[data-theme="light"] .bg-slate-900\/60,
+[data-theme="light"] .bg-slate-900\/50 {
+  background-color: #f1f5f9 !important;
+}
+
+[data-theme="light"] .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .bg-slate-800\/30,
+[data-theme="light"] .bg-slate-800\/40,
+[data-theme="light"] .bg-slate-800\/50,
+[data-theme="light"] .bg-slate-800\/60,
+[data-theme="light"] .bg-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+}
+
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-800\/60,
+[data-theme="light"] .border-slate-800\/80,
+[data-theme="light"] .border-slate-700,
+[data-theme="light"] .border-slate-700\/60 {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .divide-slate-800\/60 > * + * {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .hero-gradient {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+  border-color: #bae6fd;
+  box-shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.15);
+}
+
+/* Night theme tactical HUD accents */
+[data-theme="night"] .enterprise-card,
+[data-theme="night"] .enterprise-glass {
+  background: rgba(8, 13, 26, 0.92);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: 0 4px 25px -2px rgba(6, 182, 212, 0.08);
+}
+
+[data-theme="night"] .enterprise-card-hover:hover,
+[data-theme="night"] .enterprise-glass-hover:hover {
+  border-color: rgba(6, 182, 212, 0.55);
+  box-shadow: 0 0 25px 2px rgba(6, 182, 212, 0.2);
+}

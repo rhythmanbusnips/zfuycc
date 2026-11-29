@@ -1,0 +1,26 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[rule]
+id = "windows_app_spotify_storage"
+name = "Spotify Stream & Track Storage"
+category = "application"
+risk = "moderate"
+verified_rebuildable = true
+verified_at = "2026-10-06"
+author = "FreeMyDisk Team"
+description = "Cached offline audio files and track buffers from Spotify (re-downloads on demand)"
+platform = "windows"
+locking_processes = ["spotify.exe"]
+
+[applicability]
+conditions = [
+    { type = "path_exists", path = "${local_app_data}/Spotify/Storage" }
+]
+
+[targets]
+paths = [
+    { path = "${local_app_data}/Spotify/Storage/*", matcher = "glob" }
+]
+
+[disposal]
+default_action = "trash"
+protect_subpaths = ["*/prefs"]
